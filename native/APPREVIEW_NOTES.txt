@@ -1,0 +1,29 @@
+Hello App Review team, thank you for the review. Here is the requested information.
+
+1. SCREEN RECORDING
+Attached in App Review Information: a 73-second recording on a physical iPhone (latest iOS), starting with the app launch from the Home Screen and showing the typical flow: the home screen with topics and progress numbers, the "How it works" guide, a Learn session (flip a card, pronunciation, star a difficult word, rate "Got it" / "Not yet"), the multiple-choice Quiz, the topic list and Settings with iCloud sync. The app has no account registration or login, no user-generated content and no paid content or in-app purchases.
+
+2. PURPOSE AND TARGET AUDIENCE
+Português Vocab is a free vocabulary trainer for European Portuguese (the Portuguese spoken in Portugal, not Brazil). It is made for English speakers who move to, live in or travel to Portugal and need everyday words: about 1,300 words and phrases in topics such as family, home, food, shopping, directions, travel, car, work, paperwork, bank and post office, health and free time. Most learning apps teach Brazilian Portuguese; this app uses European spelling, words and a Portugal-Portuguese voice. It uses flashcards with spaced repetition (words come back after 1, 3, 7, 16, 35 and 90 days), a multiple-choice quiz and verb conjugation tables.
+
+3. HOW TO USE THE MAIN FEATURES
+No login, no setup and no sample files are needed. Everything works right after launch.
+- Learn (home screen): starts a session with words due for review plus up to 10 new words. Tap the card to flip it, then tap "Got it" or "Not yet". The speaker button plays the pronunciation.
+- Star button on a card: marks a difficult word; starred words appear first and come back sooner ("Difficult words" on the home screen).
+- Quiz (home screen): multiple-choice questions over all words or one topic.
+- Topics (home screen list): tap a topic to see its words, learn or quiz only that topic. Verbs show a "Conjugation" button with present, past and imperative tables.
+- Direction switch at the top of the home screen: Portuguese to English, English to Portuguese, or mixed.
+- Settings (gear icon): sound, voice, theme, and import/export of a progress file.
+
+4. EXTERNAL SERVICES
+- Apple iCloud key-value storage (NSUbiquitousKeyValueStore): syncs the user's own learning progress between their devices. No data goes to the developer.
+- Apple on-device speech synthesis (AVSpeechSynthesizer) for pronunciation.
+- GitHub Pages (static file hosting): the app downloads an updated word list as a public JSON file. No user data is sent.
+- Infopedia (Porto Editora online dictionary): optional "Look up on Infopedia" links that open the dictionary website in the browser. Nothing is sent from the app.
+No AI services, analytics, advertising, authentication or payment services are used.
+
+5. REGIONAL DIFFERENCES
+None. The app works the same in all regions. The interface is in English, the content is European Portuguese.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not applicable. The app is not in a regulated industry. The word list, translations and notes were compiled by the developer; no protected third-party material is included. Infopedia is only linked, not embedded.
