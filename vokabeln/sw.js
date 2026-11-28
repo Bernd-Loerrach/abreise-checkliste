@@ -1,7 +1,7 @@
 // Service worker – keeps the app usable offline, but always prefers the
 // freshest version when online (network-first) so it never gets stuck on an
 // old cached build. Bump CACHE whenever files change.
-const CACHE = "pt-vocab-v46";
+const CACHE = "pt-vocab-v47";
 const ASSETS = [
   "./",
   "./index.html",
@@ -11,7 +11,6 @@ const ASSETS = [
   "./renamed.js",
   "./app.js",
   "./manifest.webmanifest",
-  "./icon.svg",
   "./icon-192.png",
   "./icon-512.png",
   "./icon-180.png",
