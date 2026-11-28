@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css">
+<style>
+  body { background: var(--green); color: #fff; position: relative; }
+  .left { position: absolute; left: 80px; top: 110px; width: 470px; }
+  .left img { width: 150px; }
+  h1 { font-size: 84px; font-weight: 850; letter-spacing: -2.5px; line-height: 1.02; margin-top: 44px; }
+  h1 em { font-style: normal; color: var(--gold); }
+  ul { list-style: none; margin-top: 44px; font-size: 34px; line-height: 1.75; font-weight: 600; }
+  ul li::before { content: "✓  "; color: var(--gold); }
+  .pill { background: #fff; color: var(--green); position: absolute; left: 80px; bottom: 90px; }
+  .phone { position: absolute; left: 600px; top: 150px; width: 520px; transform: rotate(4deg); }
+  .glow { position: absolute; right: -200px; top: 200px; width: 800px; height: 800px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 65%); }
+</style></head><body>
+  <div class="glow"></div>
+  <div class="left">
+    <img class="icon" src="icon.png">
+    <h1>Speak like<br>you live<br>in <em>Portugal</em>.</h1>
+    <ul>
+      <li>European Portuguese</li>
+      <li>Real pronunciation</li>
+      <li>Verb tables</li>
+      <li>5 minutes a day</li>
+    </ul>
+  </div>
+  <div class="phone"><img src="card.png"></div>
+  <div class="pill">Free · iPhone · iPad · Mac · Web</div>
+</body></html>

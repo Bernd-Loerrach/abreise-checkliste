@@ -56,9 +56,9 @@ portuguese,portugal,vocabulary,flashcards,PT-PT,learn,words,verbs,conjugation,li
 
 | Field | Value |
 |---|---|
-| **Support URL** | `https://bernd-loerrach.github.io/abreise-checkliste/vokabeln/support.html` |
-| **Marketing URL** (optional) | `https://bernd-loerrach.github.io/abreise-checkliste/vokabeln/` |
-| **Privacy Policy URL** (App Information) | `https://bernd-loerrach.github.io/abreise-checkliste/vokabeln/privacy.html` |
+| **Support URL** | `https://portuguesvocab.com/support.html` |
+| **Marketing URL** (optional) | `https://portuguesvocab.com` |
+| **Privacy Policy URL** (App Information) | `https://portuguesvocab.com/privacy.html` |
 | **Category** | Primary: Education · Secondary: Reference (optional) |
 | **Copyright** | `2026 Bernd Hanemann` |
 | **Age rating** | answer “None” / “No” everywhere → 4+ |
@@ -92,3 +92,12 @@ No emoji or arrows in the description – Apple rejects them as invalid characte
 1. Under **Build**, click **+** and choose the latest build. Builds uploaded as *TestFlight Internal Only* can't be chosen – upload with the App Store option (see TESTFLIGHT.md).
 2. **Add for Review** → **Submit to App Review**. Review usually takes 1–2 days.
 3. Release: “Automatically release this version” is fine.
+
+## Web address
+
+Since November 2026 the web app has its own address, **https://portuguesvocab.com**:
+GitHub project Bernd-Loerrach/portuguesvocab (GitHub Pages, verified custom domain), domain registered at Porkbun
+(ALIAS @ and CNAME www → bernd-loerrach.github.io). It is published from `vokabeln/` with `sh tools/publish_site.sh`
+after each push. The old address `bernd-loerrach.github.io/abreise-checkliste/vokabeln/` keeps working –
+the apps load `vocab2.json` from there, and version 1.0 was submitted with those support/privacy URLs.
+Switch the URLs above in App Store Connect with the next version.
