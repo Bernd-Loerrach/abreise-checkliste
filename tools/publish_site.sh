@@ -8,9 +8,11 @@
 # Run after pushing this repo:  sh tools/publish_site.sh
 set -e
 cd "$(dirname "$0")/.."
+# The two site repos are pure copies of vokabeln/ and espanol/, so we force-push:
+# GitHub itself adds commits there when the custom domain is changed in Settings → Pages.
 publish() {
   rev=$(git subtree split --prefix "$1" 2>/dev/null)
-  git push "git@github.com:Bernd-Loerrach/$2.git" "$rev:refs/heads/main"
+  git push "git@github.com:Bernd-Loerrach/$2.git" "+$rev:refs/heads/main"
   echo "Published $1 ($rev) to $2"
 }
 publish vokabeln portuguesvocab
