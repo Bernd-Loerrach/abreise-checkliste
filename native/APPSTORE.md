@@ -101,3 +101,16 @@ GitHub project Bernd-Loerrach/portuguesvocab (GitHub Pages, verified custom doma
 after each push. The old address `bernd-loerrach.github.io/abreise-checkliste/vokabeln/` keeps working –
 the apps load `vocab2.json` from there, and version 1.0 was submitted with those support/privacy URLs.
 Switch the URLs above in App Store Connect with the next version.
+
+## Version 1.1 – What's New (build 10, uploaded 2026-11-30)
+
+```
+• New app icon
+• Better use of big and foldable screens: two-column topics, learning and word details side by side
+• iPad and Mac: the app can now share the screen with other apps and turn sideways
+• Small iPhones stay upright, so cards are never squeezed
+```
+
+Also change in 1.1: Support URL → https://portuguesvocab.com/support.html,
+Marketing URL → https://portuguesvocab.com, Privacy Policy URL → https://portuguesvocab.com/privacy.html
+(App Information page). Release: “Automatically release this version”.
