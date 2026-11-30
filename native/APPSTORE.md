@@ -102,7 +102,7 @@ after each push. The old address `bernd-loerrach.github.io/abreise-checkliste/vo
 the apps load `vocab2.json` from there, and version 1.0 was submitted with those support/privacy URLs.
 Switch the URLs above in App Store Connect with the next version.
 
-## Version 1.1 – What's New (build 10, uploaded 2026-11-30)
+## Version 1.1 – What's New (build 10, submitted for review 2026-11-30)
 
 ```
 • New app icon
