@@ -6,7 +6,7 @@ App Store Connect → your app → **Distribution** (iOS App, version 1.0). Char
 
 | Field | Text |
 |---|---|
-| **Name** (30) | `Português Vocab PT-ENG, ENG-PT` (from 1.1; 1.0 was `Português Vocab: PT-PT`) |
+| **Name** (30) | `Português Vocab: Portugal` (from 1.1; 1.0 was `Português Vocab: PT-PT`) |
 | **Subtitle** (30) | `European Portuguese flashcards` |
 
 If the name is taken, alternatives: `Vocabulário PT – Português`, `Portuguese Words PT-PT`.
@@ -111,6 +111,6 @@ Switch the URLs above in App Store Connect with the next version.
 • Small iPhones stay upright, so cards are never squeezed
 ```
 
-Also change in 1.1: Name → `Português Vocab PT-ENG, ENG-PT` (version page, top). Support URL → https://portuguesvocab.com/support.html,
+Also change in 1.1: Name → `Português Vocab: Portugal` (version page, top). Support URL → https://portuguesvocab.com/support.html,
 Marketing URL → https://portuguesvocab.com, Privacy Policy URL → https://portuguesvocab.com/privacy.html
 (App Information page). Release: “Automatically release this version”.
