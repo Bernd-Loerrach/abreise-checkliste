@@ -114,3 +114,10 @@ Switch the URLs above in App Store Connect with the next version.
 Also change in 1.1: Name → `Português Vocab: Portugal` (version page, top). Support URL → https://portuguesvocab.com/support.html,
 Marketing URL → https://portuguesvocab.com, Privacy Policy URL → https://portuguesvocab.com/privacy.html
 (App Information page). Release: “Automatically release this version”.
+
+## Version 1.2 – What's New (build 11, uploaded 2026-12-19)
+
+```
+• "Reset progress" now really starts from zero – your other devices no longer bring the old progress back through iCloud
+• New words: possessives (teu, seu, nosso, vosso, dele, dela …) and the verbs subir and cair
+```
