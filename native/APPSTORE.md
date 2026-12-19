@@ -115,7 +115,7 @@ Also change in 1.1: Name → `Português Vocab: Portugal` (version page, top). S
 Marketing URL → https://portuguesvocab.com, Privacy Policy URL → https://portuguesvocab.com/privacy.html
 (App Information page). Release: “Automatically release this version”.
 
-## Version 1.2 – What's New (build 11, uploaded 2026-12-19)
+## Version 1.2 – What's New (build 11, submitted for review 2026-12-19)
 
 ```
 • "Reset progress" now really starts from zero – your other devices no longer bring the old progress back through iCloud
