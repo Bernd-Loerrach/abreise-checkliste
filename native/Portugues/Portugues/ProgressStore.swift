@@ -35,6 +35,9 @@ final class ProgressStore {
     private static let day: Double = 24 * 60 * 60 * 1000
     private static let key = "progress-v1"
     private static let favKey = "favorites-v1"
+    /// When progress was last reset (ms). Older progress from iCloud or another device is ignored,
+    /// so a reset on one device isn't undone by the next sync.
+    private static let resetKey = "progress-reset-at"
     /// A starred word never waits longer than this many days.
     static let favMaxDays: Double = 3
 
@@ -42,6 +45,7 @@ final class ProgressStore {
     private(set) var favorites: [String: FavState] = [:]
     /// Bumped on every change so views refresh their numbers.
     private(set) var revision = 0
+    private var resetAt: Double = 0
 
     private let cloud = NSUbiquitousKeyValueStore.default
     /// Card ids that moved to another deck (old -> new); see `useRenames`.
@@ -56,6 +60,7 @@ final class ProgressStore {
            let f = try? JSONDecoder().decode([String: FavState].self, from: data) {
             favorites = f
         }
+        resetAt = UserDefaults.standard.double(forKey: Self.resetKey)
         NotificationCenter.default.addObserver(
             forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
             object: cloud, queue: .main
@@ -116,9 +121,28 @@ final class ProgressStore {
     }
 
     func resetAll() {
+        resetAt = Self.now()
+        UserDefaults.standard.set(resetAt, forKey: Self.resetKey)
+        cloud.set(resetAt, forKey: Self.resetKey)
         states = [:]
-        save(pushToCloud: false)
-        cloud.removeObject(forKey: Self.key)
+        save()                 // uploads the empty progress to iCloud
+        cloud.synchronize()
+    }
+
+    /// Progress answered before the last reset (or with no time at all) doesn't count any more.
+    private func afterReset(_ s: CardState) -> Bool { resetAt == 0 || (s.t ?? 0) >= resetAt }
+
+    /// Another device reset its progress later than we did: drop our old progress too.
+    private func applyRemoteReset() {
+        let remote = cloud.double(forKey: Self.resetKey)
+        guard remote > resetAt else { return }
+        resetAt = remote
+        UserDefaults.standard.set(resetAt, forKey: Self.resetKey)
+        let kept = states.filter { afterReset($0.value) }
+        if kept.count != states.count {
+            states = kept
+            save(pushToCloud: false)
+        }
     }
 
     // MARK: ⭐ Difficult words
@@ -234,13 +258,14 @@ final class ProgressStore {
     // MARK: iCloud (automatic sync between iPhone, iPad and Mac)
 
     private func pullFromCloud() {
+        applyRemoteReset()
         guard let data = cloud.data(forKey: Self.key),
               let remote = try? JSONDecoder().decode([String: CardState].self, from: data) else {
             // Nothing in iCloud yet: upload what this device has.
             if !states.isEmpty, let d = try? JSONEncoder().encode(states) { cloud.set(d, forKey: Self.key) }
             return
         }
-        merge(remote, pushToCloud: false)
+        merge(remote.filter { afterReset($0.value) }, pushToCloud: false)
         // Upload the combined result so every device ends up the same.
         if let d = try? JSONEncoder().encode(states), d != data { cloud.set(d, forKey: Self.key) }
     }
